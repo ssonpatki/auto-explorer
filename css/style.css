@@ -4,19 +4,19 @@
    ============================================= */
 
 :root {
-  --bg:           #0a1a10;
-  --bg2:          #0d2115;
-  --bg3:          #112918;
-  --panel:        #0f231a;
-  --border:       #1e5c30;
-  --border-hi:    #2ddc60;
-  --accent:       #2ddc60;
-  --accent-dim:   #1a8c3a;
-  --accent-glow:  rgba(45,220,96,0.18);
-  --text:         #c8ffe0;
-  --text-dim:     #5a9970;
-  --text-muted:   #2e6b45;
-  --white:        #e8fff2;
+  --bg:           #080c2f;
+  --bg2:          #1E1B51;
+  --bg3:          #3D1278;
+  --panel:        #3D1278;
+  --border:       #1e245c;
+  --border-hi:    #8A2BE2;
+  --accent:       #00CED1;
+  --accent-dim:   #4682B4;
+  --accent-glow:  rgba(45, 185, 220, 0.18);
+  --text:         #FF69B4;
+  --text-dim:     #FF69B4;
+  --text-muted:   #FF85A1;
+  --white:        #ffe8fc;
   --danger:       #ff4d4d;
   --warn:         #ffc84d;
 

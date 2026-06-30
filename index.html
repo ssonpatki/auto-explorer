@@ -1,137 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AutoExplorer — Vehicle Systems</title>
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Explorer</title>
+    <link rel="stylesheet" href="css/new.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-  <!-- Scanline overlay -->
-  <div class="scanlines"></div>
-  <div class="grid-bg"></div>
-
-  <header>
-    <div class="logo">
-      <span class="logo-bracket">[</span>
-      AUTO<span class="logo-accent">EXPLORER</span>
-      <span class="logo-bracket">]</span>
-    </div>
-    <div class="header-meta">
-      <span class="status-dot"></span>
-      <span id="status-text">SELECT VEHICLE</span>
-    </div>
-    <div class="vehicle-selector">
-      <label for="vehicle-select">VEHICLE</label>
-      <select id="vehicle-select">
-        <option value="">— SELECT —</option>
-        <option value="sedan">2024 Toyota Camry (Sedan)</option>
-        <option value="truck">2024 Ford F-150 (Truck)</option>
-        <option value="suv">2024 Jeep Wrangler (SUV)</option>
-        <option value="sport">2024 Chevrolet Corvette (Sport)</option>
-      </select>
-    </div>
-  </header>
-
-  <main>
-    <!-- Splash / idle state -->
-    <div id="splash" class="splash-screen">
-      <div class="splash-inner">
-        <div class="splash-icon">⬡</div>
-        <p class="splash-title">SELECT A VEHICLE TO BEGIN</p>
-        <p class="splash-sub">Interactive vehicle system explorer</p>
-        <div class="corner tl"></div><div class="corner tr"></div>
-        <div class="corner bl"></div><div class="corner br"></div>
+    
+<div id="app">
+    <div id="splash" class="screen active">
+      <div class="star-field" id="stars"></div>
+      <div class="brand">
+        <h1>AutoExplorer</h1>
+        <p>Car Girls Only</p>
       </div>
+      <button class="start-btn" id="startBtn" aria-label="Start dashboard">START</button>
     </div>
-
-    <!-- Main explorer (hidden until vehicle selected) -->
-    <div id="explorer" class="explorer hidden">
-
-      <!-- Vehicle hero -->
-      <div class="vehicle-hero">
-        <div class="vehicle-stage">
-          <canvas id="vehicle-canvas"></canvas>
-          <div id="hotspot-layer" class="hotspot-layer"></div>
-          <div class="vehicle-hud">
-            <div class="hud-left">
-              <div class="hud-item" id="hud-make">—</div>
-              <div class="hud-label">MAKE / MODEL</div>
-            </div>
-            <div class="hud-right">
-              <div class="hud-item" id="hud-system">OVERVIEW</div>
-              <div class="hud-label">ACTIVE SYSTEM</div>
-            </div>
-          </div>
-          <div class="corner tl"></div><div class="corner tr"></div>
-          <div class="corner bl"></div><div class="corner br"></div>
-        </div>
-      </div>
-
-      <!-- System tabs -->
-      <nav class="system-tabs" id="system-tabs">
-        <button class="tab-btn active" data-system="overview">OVERVIEW</button>
-        <button class="tab-btn" data-system="engine">ENGINE &amp; POWERTRAIN</button>
-        <button class="tab-btn" data-system="drivetrain">DRIVETRAIN &amp; STEERING</button>
-        <button class="tab-btn" data-system="electrical">ELECTRICAL SYSTEM</button>
-        <button class="tab-btn" data-system="braking">BRAKING &amp; WHEELS</button>
-        <button class="tab-btn" data-system="cooling">COOLING &amp; LUBRICATION</button>
-        <button class="tab-btn" data-system="body">BODY / INTERIOR / SAFETY</button>
-      </nav>
-
-      <!-- Component panel -->
-      <div class="component-panel" id="component-panel">
-        <div class="component-list" id="component-list"></div>
-        <div class="component-detail" id="component-detail">
-          <div class="detail-placeholder">
-            <span>↑ HOVER A COMPONENT TO INSPECT</span>
+  
+    <div id="dashboard" class="screen">
+      <div class="top-bar">
+        <div class="top-brand">AutoExplorer <span>Car Girls Only</span></div>
+        <div style="display:flex;gap:16px;align-items:center;">
+          <div style="font-size:11px;color:#888;letter-spacing:1px;text-align:center;">
+            <div style="color:#a060ff;font-size:13px;font-weight:600;">● ACTIVE</div>
+            <div>SYSTEMS NOMINAL</div>
           </div>
         </div>
       </div>
-
-    </div>
-  </main>
-
-  <!-- Part detail modal -->
-  <div id="part-modal" class="modal hidden">
-    <div class="modal-box">
-      <div class="corner tl"></div><div class="corner tr"></div>
-      <div class="corner bl"></div><div class="corner br"></div>
-      <button class="modal-close" id="modal-close">✕ CLOSE</button>
-      <div class="modal-header">
-        <div class="modal-eyebrow" id="modal-system">—</div>
-        <h2 class="modal-title" id="modal-title">Part Name</h2>
-        <div class="modal-partno" id="modal-partno">PART-XXXX</div>
-      </div>
-      <div class="modal-body">
-        <div class="modal-diagram" id="modal-diagram"></div>
-        <div class="modal-info">
-          <div class="info-section">
-            <div class="info-label">FUNCTION</div>
-            <p id="modal-function">—</p>
-          </div>
-          <div class="info-section">
-            <div class="info-label">HOW IT WORKS</div>
-            <p id="modal-how">—</p>
-          </div>
-          <div class="info-section">
-            <div class="info-label">COMMON ISSUES</div>
-            <ul id="modal-issues"></ul>
-          </div>
-          <div class="info-section">
-            <div class="info-label">MAINTENANCE INTERVAL</div>
-            <p id="modal-interval">—</p>
-          </div>
-        </div>
+  
+      <div class="main-content">
       </div>
     </div>
   </div>
-
-  <script src="data/vehicles.js"></script>
-  <script src="data/parts.js"></script>
-  <script src="js/renderer.js"></script>
-  <script src="js/app.js"></script>
+  <script src="home/startbtn.js"></script>
+  <script src="home/stars.js"></script>
 </body>
 </html>
